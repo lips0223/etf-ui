@@ -5,7 +5,7 @@ import {
   ConnectButton,
 } from "@rainbow-me/rainbowkit";
 import { WagmiProvider, http } from "wagmi";
-import { bsc } from "wagmi/chains";
+import { bsc,bscTestnet } from "wagmi/chains";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { InfoPanel } from "./InfoPanel";
 import { InvestRedeemTabs } from "./InvestRedeemTabs";
@@ -14,10 +14,11 @@ import { RewardPanel } from "./RewardPanel";
 const config = getDefaultConfig({
   appName: "BlockETF",
   projectId: "5389107099f8225b488f2fc473658a62",
-  chains: [bsc],
-  ssr: true, // If your dApp uses server side rendering (SSR)
+  chains: [bsc, bscTestnet],
+  ssr: false, // 改为 false，避免 SSR 相关问题
   transports: {
     [bsc.id]: http("https://bsc-dataseed.binance.org/"),
+    [bscTestnet.id]: http("https://data-seed-prebsc-1-s1.binance.org:8545/"), // 添加测试网络的 RPC
   },
 });
 

@@ -100,7 +100,8 @@ export const InvestTabSingle = () => {
       const balance = selectedTokenBalanceData.value as bigint;
       const available = (
         Number(balance) / Math.pow(10, selectedToken.decimals)
-      ).toFixed(2);
+      ).toFixed(6);
+      console.log("Selected token balance:", balance);
       setSelectedTokenBalance(available);
     } else {
       setSelectedTokenBalance("0");

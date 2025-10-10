@@ -20,6 +20,7 @@ export const RewardPanel = () => {
 
   useEffect(() => {
     if (address && balanceData && typeof balanceData === "bigint") {
+      console.log("EPT Balance (raw):", balanceData);
       const eptBalance = balanceData
         ? (Number(balanceData) / Math.pow(10, 18)).toFixed(2) // 修改为带小数的格式
         : "0";
